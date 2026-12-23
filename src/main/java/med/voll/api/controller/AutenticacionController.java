@@ -26,17 +26,11 @@ public class AutenticacionController {
 
     @PostMapping
     public ResponseEntity iniciarSesion(@RequestBody @Valid DatosAutenticacion datos) {
-        try{
             var authenticationToken = new UsernamePasswordAuthenticationToken(datos.login(), datos.contrasena());
             var usuarioAutenticado = manager.authenticate(authenticationToken);
 
             var tokenJWT = tokenService.generarToken((Usuario) usuarioAutenticado.getPrincipal());
 
             return ResponseEntity.ok(new DatosTokenJWT(tokenJWT));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
-
     }
 }
